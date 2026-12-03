@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iMenu KG — Онлайн заказ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">iMenu<span>.kg</span></a>
+
+  <input id="searchInput" type="search"
+         placeholder="Тамак же ресторан издөө...">
+
+  <button class="cart-button" onclick="openCart()">
+    🛒 Корзинка <span id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Сүйүктүү тамагыңды танда!</h1>
+    <p>Ресторандардан жана кафелерден онлайн заказ бер.</p>
+  </div>
+</section>
+
+<main class="container">
+  <h2>Категориялар</h2>
+  <div id="categories" class="categories"></div>
+
+  <div class="section-title">
+    <h2>Популярдуу тамактар</h2>
+    <span id="resultCount"></span>
+  </div>
+
+  <div id="foodGrid" class="food-grid"></div>
+</main>
+
+<!-- Корзинка -->
+<div id="cartModal" class="overlay">
+  <div class="modal">
+    <button class="close" onclick="closeCart()">✕</button>
+    <h2>🛒 Менин корзинкам</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="total">
+      <span>Жалпы сумма:</span>
+      <strong id="cartTotal">0 сом</strong>
+    </div>
+
+    <button class="main-button" onclick="openCheckout()">
+      Заказ берүү
+    </button>
+  </div>
+</div>
+
+<!-- Заказ формасы -->
+<div id="checkoutModal" class="overlay">
+  <div class="modal checkout-modal">
+    <button class="close" onclick="closeCheckout()">✕</button>
+
+    <h2>📦 Заказды толтуруу</h2>
+    <p class="hint">Жеткирүү үчүн маалыматтарды киргизиңиз.</p>
+
+    <form id="checkoutForm">
+
+      <label>Аты-жөнү *</label>
+      <input name="fullName" required placeholder="Аты-жөнүңүз">
+
+      <label>Телефон номери *</label>
+      <input name="phone" type="tel" required
+             placeholder="+996 700 000 000">
+
+      <label>Шаар / Облус *</label>
+      <input name="city" required placeholder="Мисалы: Бишкек">
+
+      <label>Район *</label>
+      <input name="district" required placeholder="Район">
+
+      <label>Көчө *</label>
+      <input name="street" required placeholder="Көчөнүн аталышы">
+
+      <div class="two-columns">
+        <div>
+          <label>Үйдүн номери *</label>
+          <input name="house" required placeholder="№">
+        </div>
+
+        <div>
+          <label>Квартира</label>
+          <input name="apartment" placeholder="№">
+        </div>
+      </div>
+
+      <div class="two-columns">
+        <div>
+          <label>Подъезд</label>
+          <input name="entrance" placeholder="№">
+        </div>
+
+        <div>
+          <label>Кабат</label>
+          <input name="floor" placeholder="№">
+        </div>
+      </div>
+
+      <label>Курьерге кошумча маалымат</label>
+      <textarea name="comment"
+        placeholder="Даректи табуу боюнча маалымат..."></textarea>
+
+      <div class="total">
+        <span>Төлөнүүчү сумма:</span>
+        <strong id="checkoutTotal">0 сом</strong>
+      </div>
+
+      <button type="submit" class="main-button">
+        Заказды ырастоо
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Заказ кабыл алынды -->
+<div id="successModal" class="overlay">
+  <div class="modal success-box">
+    <h1>✅</h1>
+    <h2>Заказ кабыл алынды!</h2>
+    <p id="orderNumber"></p>
+    <p>Заказыңыз бул браузерде сакталды.</p>
+    <button class="main-button" onclick="closeSuccess()">
+      Жабуу
+    </button>
+  </div>
+</div>
+
+<footer>
+  <h2>iMenu<span>.kg</span></h2>
+  <p>Тамак заказ кылуунун ыңгайлуу жолу.</p>
+  <p>© 2026 iMenu KG</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
